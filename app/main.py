@@ -1,20 +1,21 @@
 """HTTP API and static web app for Bhoomi Saathi.
 
 Runs with no secret keys. Optional keys only switch on extras:
+  WISPR_API_KEY  Wispr Flow speech-to-text, called from the server so the key
+                 never reaches the browser (otherwise the browser's built-in
+                 speech recognition is used)
   SMS_API_KEY    real SMS delivery (otherwise the recap is shown on screen)
-  SARVAM_API_KEY server-side Indian-language speech recognition (otherwise the
-                 browser's built-in speech recognition is used)
 """
 
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import engine, knowledge, store
+from . import engine, knowledge, store, stt
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 
@@ -55,8 +56,8 @@ def status():
         return {"set": bool(os.getenv(var)), "without_key": without}
 
     return {
+        "WISPR_API_KEY": state("WISPR_API_KEY", "key not set: using the browser's built-in speech recognition"),
         "SMS_API_KEY": state("SMS_API_KEY", "key not set: SMS recap is shown on screen instead of sent"),
-        "SARVAM_API_KEY": state("SARVAM_API_KEY", "key not set: using the browser's built-in speech recognition"),
         "weather": {"set": True, "without_key": "Open-Meteo needs no key; offline falls back gracefully"},
     }
 
@@ -83,6 +84,18 @@ def call_turn(req: TurnRequest):
         return engine.turn(req.call_id, req.text, req.confidence)
     except KeyError:
         raise HTTPException(404, "Call not found. Start a new call.")
+
+
+@app.post("/api/transcribe")
+async def transcribe(request: Request, lang: str = "en", call_id: str = ""):
+    """Browser sends 16 kHz mono WAV bytes; the server calls Wispr Flow with its own key."""
+    if not stt.enabled():
+        raise HTTPException(503, "key not set: WISPR_API_KEY")
+    audio = await request.body()
+    try:
+        return stt.transcribe(audio, lang, call_id)
+    except stt.SttError as e:
+        raise HTTPException(502, str(e))
 
 
 @app.get("/api/calls")
