@@ -1,0 +1,142 @@
+{
+  "_note": "Curated knowledge base for the prototype. Every entry carries a source tag and a review status. Doses are deliberately NOT given: advice points to the product label or the local agriculture officer until an agronomist fills them in. Hindi and Telugu text is a draft for native-speaker review.",
+  "crop_problems": [
+    {
+      "id": "leaf-curl-sucking-pests",
+      "match": {"symptom": "leaf_curl", "insects": ["yes", "yes_white", "yes_black", null]},
+      "source": "General integrated pest management practice; to be verified against the state agricultural university advisory",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "This is most likely sucking pests such as thrips, mites or whitefly. Whitefly can also spread leaf curl virus.",
+        "hi": "यह ज़्यादातर रस चूसने वाले कीड़ों, जैसे थ्रिप्स, माइट या सफेद मक्खी की वजह से होता है। सफेद मक्खी पत्ती मोड़क वायरस भी फैला सकती है।",
+        "te": "ఇది ఎక్కువగా తామర పురుగులు, నల్లి లేదా తెల్లదోమ వంటి రసం పీల్చే పురుగుల వల్ల వస్తుంది. తెల్లదోమ ఆకుముడత వైరస్‌ను కూడా వ్యాపింపజేస్తుంది."
+      },
+      "organic": {
+        "en": ["Spray neem oil under the leaves in the evening, at the dose written on the bottle.", "Put up yellow sticky traps around the field.", "Pull out and destroy badly curled plants so the problem does not spread."],
+        "hi": ["शाम को पत्तियों के नीचे नीम का तेल छिड़कें, बोतल पर लिखी मात्रा में।", "खेत में पीले चिपचिपे ट्रैप लगाएं।", "बहुत ज़्यादा मुड़े हुए पौधे उखाड़कर नष्ट करें, ताकि बीमारी न फैले।"],
+        "te": ["సాయంత్రం ఆకుల కింద వేప నూనె పిచికారీ చేయండి, సీసా మీద రాసిన మోతాదులో.", "పొలం చుట్టూ పసుపు జిగురు అట్టలు పెట్టండి.", "బాగా ముడుచుకున్న మొక్కలను పీకి నాశనం చేయండి, వ్యాపించకుండా."]
+      },
+      "chemical": {
+        "en": ["Ask your Krishi Vigyan Kendra or agriculture officer for an insecticide approved for this crop, and use only the label dose.", "Put up yellow sticky traps around the field.", "Wear gloves and a mask, and keep the spray away from children and water."],
+        "hi": ["कृषि विज्ञान केंद्र या कृषि अधिकारी से इस फसल के लिए मान्य कीटनाशक पूछें, और सिर्फ लेबल वाली मात्रा डालें।", "खेत में पीले चिपचिपे ट्रैप लगाएं।", "दस्ताने और मास्क पहनें, और दवा को बच्चों और पानी से दूर रखें।"],
+        "te": ["ఈ పంటకు అనుమతి ఉన్న పురుగుమందు కోసం కృషి విజ్ఞాన కేంద్రం లేదా వ్యవసాయ అధికారిని అడగండి, లేబుల్ మోతాదు మాత్రమే వాడండి.", "పొలం చుట్టూ పసుపు జిగురు అట్టలు పెట్టండి.", "చేతి తొడుగులు, మాస్క్ వేసుకోండి, మందును పిల్లలకు, నీటికి దూరంగా ఉంచండి."]
+      },
+      "watch": {
+        "en": "If new leaves keep curling after a week, call me again and I will connect you to an expert.",
+        "hi": "अगर एक हफ्ते बाद भी नई पत्तियां मुड़ती रहें, तो फिर से कॉल करें, मैं आपको विशेषज्ञ से जोड़ दूंगी।",
+        "te": "వారం తర్వాత కూడా కొత్త ఆకులు ముడుచుకుంటే, మళ్ళీ కాల్ చేయండి, నిపుణుడితో కలుపుతాను."
+      }
+    },
+    {
+      "id": "leaf-curl-no-insects",
+      "match": {"symptom": "leaf_curl", "insects": ["no"]},
+      "source": "General plant protection practice; to be verified",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "Without visible insects, this could be a virus, very small mites, or heat and water stress.",
+        "hi": "कीड़े न दिखें तो यह वायरस, बहुत छोटे माइट, या गर्मी और पानी की कमी से हो सकता है।",
+        "te": "పురుగులు కనిపించకపోతే, ఇది వైరస్, చాలా చిన్న నల్లి, లేదా వేడి, నీటి ఒత్తిడి వల్ల కావచ్చు."
+      },
+      "organic": {
+        "en": ["Look under the leaves with a magnifying glass or phone camera for tiny mites.", "Water early in the morning and keep the soil evenly moist.", "Remove and destroy plants where all new leaves are curled."],
+        "hi": ["पत्तियों के नीचे फोन कैमरा से ज़ूम करके छोटे माइट देखें।", "सुबह जल्दी पानी दें और मिट्टी में बराबर नमी रखें।", "जिन पौधों की सारी नई पत्तियां मुड़ी हों, उन्हें उखाड़कर नष्ट करें।"],
+        "te": ["ఫోన్ కెమెరాతో జూమ్ చేసి ఆకుల కింద చిన్న నల్లి కోసం చూడండి.", "ఉదయాన్నే నీళ్లు పెట్టండి, మట్టిలో సమంగా తేమ ఉంచండి.", "కొత్త ఆకులన్నీ ముడుచుకున్న మొక్కలను పీకి నాశనం చేయండి."]
+      },
+      "watch": {
+        "en": "Send a photo of a curled leaf on WhatsApp so an expert can confirm.",
+        "hi": "मुड़ी हुई पत्ती की फोटो WhatsApp पर भेजें, ताकि विशेषज्ञ पक्का कर सकें।",
+        "te": "ముడుచుకున్న ఆకు ఫోటోను WhatsApp లో పంపండి, నిపుణుడు నిర్ధారిస్తారు."
+      }
+    },
+    {
+      "id": "yellowing",
+      "match": {"symptom": "yellowing"},
+      "source": "General soil fertility practice; to be verified",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "Yellow leaves usually mean a nutrient shortage, often nitrogen, or too much water around the roots.",
+        "hi": "पीली पत्तियां आमतौर पर पोषण की कमी, अक्सर नाइट्रोजन, या जड़ों के पास ज़्यादा पानी का संकेत हैं।",
+        "te": "ఆకులు పసుపు రంగులోకి మారడం సాధారణంగా పోషకాల లోపం, ఎక్కువగా నత్రజని, లేదా వేర్ల దగ్గర ఎక్కువ నీరు వల్ల."
+      },
+      "organic": {
+        "en": ["Check that water drains away; open a channel if water stands in the field.", "Add well-rotted compost or vermicompost around the plants.", "Get a free soil test through your Soil Health Card centre."],
+        "hi": ["देखें कि पानी निकल रहा है; खेत में पानी रुका हो तो नाली खोलें।", "पौधों के पास अच्छी सड़ी खाद या केंचुआ खाद डालें।", "सॉयल हेल्थ कार्ड केंद्र से मिट्टी की जांच करवाएं।"],
+        "te": ["నీరు బయటకు పోతుందో చూడండి; పొలంలో నీరు నిలిచి ఉంటే కాలువ తీయండి.", "మొక్కల చుట్టూ బాగా కుళ్ళిన ఎరువు లేదా వానపాముల ఎరువు వేయండి.", "సాయిల్ హెల్త్ కార్డ్ కేంద్రంలో మట్టి పరీక్ష చేయించండి."]
+      },
+      "watch": {
+        "en": "If the youngest leaves turn yellow first, tell me, because that points to a different cause.",
+        "hi": "अगर सबसे नई पत्तियां पहले पीली हों, तो मुझे बताएं, क्योंकि उसका कारण अलग होता है।",
+        "te": "కొత్త ఆకులు ముందుగా పసుపు అయితే చెప్పండి, దానికి కారణం వేరు."
+      }
+    },
+    {
+      "id": "wilting",
+      "match": {"symptom": "wilting"},
+      "source": "General plant protection practice; to be verified",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "Wilting is either too little water or a root disease that blocks water inside the plant.",
+        "hi": "मुरझाना या तो पानी की कमी है, या जड़ की बीमारी जो पौधे में पानी रोक देती है।",
+        "te": "వాడిపోవడం నీటి కొరత వల్ల లేదా మొక్కలో నీరు ఆగిపోయే వేరు తెగులు వల్ల."
+      },
+      "organic": {
+        "en": ["Feel the soil: if it is dry, water early in the morning.", "If plants wilt while the soil is wet, pull one out and look for brown, rotten roots.", "Remove such plants and avoid standing water near the roots."],
+        "hi": ["मिट्टी छूकर देखें: सूखी हो तो सुबह जल्दी पानी दें।", "मिट्टी गीली होने पर भी पौधा मुरझाए, तो एक पौधा उखाड़कर भूरी, सड़ी जड़ें देखें।", "ऐसे पौधे हटा दें और जड़ों के पास पानी न रुकने दें।"],
+        "te": ["మట్టిని తాకి చూడండి: పొడిగా ఉంటే ఉదయాన్నే నీళ్లు పెట్టండి.", "మట్టి తడిగా ఉన్నా మొక్క వాడితే, ఒక మొక్క పీకి గోధుమ రంగు కుళ్ళిన వేర్లు చూడండి.", "అలాంటి మొక్కలను తీసేయండి, వేర్ల దగ్గర నీరు నిలవనీయకండి."]
+      },
+      "watch": {
+        "en": "If more than a few plants wilt with wet soil, call your Krishi Vigyan Kendra this week.",
+        "hi": "अगर गीली मिट्टी में भी कई पौधे मुरझाएं, तो इसी हफ्ते कृषि विज्ञान केंद्र को कॉल करें।",
+        "te": "తడి మట్టిలో కూడా చాలా మొక్కలు వాడితే, ఈ వారమే కృషి విజ్ఞాన కేంద్రానికి కాల్ చేయండి."
+      }
+    },
+    {
+      "id": "holes-caterpillars",
+      "match": {"symptom": "holes"},
+      "source": "General integrated pest management practice; to be verified",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "Holes in leaves or fruit are usually caterpillars or borers.",
+        "hi": "पत्तियों या फल में छेद आमतौर पर इल्लियों या छेदक कीड़ों से होते हैं।",
+        "te": "ఆకులు లేదా కాయల్లో రంధ్రాలు సాధారణంగా గొంగళి పురుగులు లేదా కాయతొలుచు పురుగుల వల్ల."
+      },
+      "organic": {
+        "en": ["Pick off caterpillars and damaged fruit by hand and destroy them.", "Set up pheromone traps, available at the agriculture office or input shop.", "Spray neem oil in the evening at the dose on the bottle."],
+        "hi": ["इल्लियां और खराब फल हाथ से तोड़कर नष्ट करें।", "फेरोमोन ट्रैप लगाएं, ये कृषि कार्यालय या दुकान पर मिलते हैं।", "शाम को बोतल पर लिखी मात्रा में नीम का तेल छिड़कें।"],
+        "te": ["గొంగళి పురుగులను, దెబ్బతిన్న కాయలను చేతితో తీసి నాశనం చేయండి.", "ఫెరోమోన్ ఎరలు పెట్టండి, వ్యవసాయ కార్యాలయంలో దొరుకుతాయి.", "సాయంత్రం సీసా మీద మోతాదులో వేప నూనె పిచికారీ చేయండి."]
+      },
+      "watch": {
+        "en": "Count damaged fruit on ten plants each week; if it keeps rising, call me back.",
+        "hi": "हर हफ्ते दस पौधों पर खराब फल गिनें; बढ़ते रहें तो फिर कॉल करें।",
+        "te": "ప్రతి వారం పది మొక్కలపై దెబ్బతిన్న కాయలు లెక్కించండి; పెరుగుతుంటే మళ్ళీ కాల్ చేయండి."
+      }
+    },
+    {
+      "id": "leaf-spots",
+      "match": {"symptom": "spots"},
+      "source": "General plant protection practice; to be verified",
+      "review": "needs-expert-review",
+      "diagnosis": {
+        "en": "Spots on leaves are usually a fungal or bacterial disease, which spreads faster in wet weather.",
+        "hi": "पत्तियों पर धब्बे आमतौर पर फफूंद या बैक्टीरिया की बीमारी होते हैं, जो गीले मौसम में तेज़ फैलती है।",
+        "te": "ఆకులపై మచ్చలు సాధారణంగా శిలీంధ్ర లేదా బ్యాక్టీరియా తెగులు, తడి వాతావరణంలో వేగంగా వ్యాపిస్తుంది."
+      },
+      "organic": {
+        "en": ["Remove spotted leaves and burn or bury them away from the field.", "Water at the base of the plant, not over the leaves.", "Keep space between plants so air can move."],
+        "hi": ["धब्बे वाली पत्तियां तोड़कर खेत से दूर जला दें या गाड़ दें।", "पौधे की जड़ में पानी दें, पत्तियों पर नहीं।", "पौधों के बीच जगह रखें ताकि हवा चले।"],
+        "te": ["మచ్చలున్న ఆకులు తీసి పొలానికి దూరంగా కాల్చండి లేదా పూడ్చండి.", "నీళ్లు ఆకుల మీద కాకుండా మొక్క మొదట్లో పెట్టండి.", "గాలి తిరిగేలా మొక్కల మధ్య దూరం ఉంచండి."]
+      },
+      "watch": {
+        "en": "Send a photo of the spots on WhatsApp so an expert can name the disease.",
+        "hi": "धब्बों की फोटो WhatsApp पर भेजें ताकि विशेषज्ञ बीमारी पहचान सकें।",
+        "te": "మచ్చల ఫోటోను WhatsApp లో పంపండి, నిపుణుడు తెగులును గుర్తిస్తారు."
+      }
+    }
+  ],
+  "miyawaki_species": {
+    "_note": "Example native species by zone, in four layers. Verify every list with the state forest department or a local native-plant nursery before planting.",
+    "ap": {"canopy": ["Neem", "Arjuna"], "tree": ["Jamun", "Pongamia (Kanuga)"], "sub_tree": ["Amla"], "shrub": ["Karonda"]},
+    "northeast": {"canopy": ["Hollong", "Gamari"], "tree": ["Champa", "Jamun"], "sub_tree": ["Amla"], "shrub": ["local bamboo"]},
+    "north": {"canopy": ["Arjuna", "Neem"], "tree": ["Jamun", "Sheesham"], "sub_tree": ["Amla"], "shrub": ["Karonda"]}
+  }
+}
