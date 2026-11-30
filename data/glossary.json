@@ -1,0 +1,61 @@
+{
+  "_note": "Local words mapped to standard terms. Draft lists for the prototype; each language list needs review by native speakers and local agronomists. Matching is case-insensitive and also works on romanised speech.",
+  "crop": {
+    "chilli": ["chilli", "chili", "chillies", "mirchi", "mirch", "मिर्च", "मिर्ची", "mirapa", "mirapakaya", "మిరప", "మిరపకాయ"],
+    "tomato": ["tomato", "tamatar", "टमाटर", "tomato", "టమాటా", "టమోటా"],
+    "paddy": ["paddy", "rice", "dhaan", "dhan", "धान", "chawal", "चावल", "vari", "వరి", "dhanyam", "ధాన్యం"],
+    "cotton": ["cotton", "kapas", "कपास", "patti", "pathi", "పత్తి"],
+    "brinjal": ["brinjal", "eggplant", "baingan", "बैंगन", "vankaya", "వంకాయ"]
+  },
+  "symptom": {
+    "leaf_curl": ["curl", "curling", "curled", "mud", "mudna", "mud rahe", "mud rahi", "मुड़", "मुड़ना", "मुड़ रहे", "मुड़ रही", "sikud", "सिकुड़", "mudata", "mudatha", "ముడత", "ముడుచుకు", "ముడుచుకుంటున్నాయి"],
+    "yellowing": ["yellow", "yellowing", "peela", "peeli", "पीला", "पीली", "पीले", "pasupu", "పసుపు", "pachchaga ledu"],
+    "wilting": ["wilt", "wilting", "drooping", "murjha", "मुरझा", "मुरझाना", "vaadi", "వాడి", "వాడిపోతున్నాయి"],
+    "holes": ["hole", "holes", "eaten", "chhed", "छेद", "keede kha", "randhralu", "రంధ్రాలు", "తింటున్నాయి"],
+    "spots": ["spot", "spots", "dhabbe", "धब्बे", "daag", "दाग", "machalu", "మచ్చలు"]
+  },
+  "insects": {
+    "yes_white": ["white insect", "white insects", "small white", "safed keede", "सफेद कीड़े", "safed", "सफेद", "tella purugulu", "తెల్ల పురుగులు", "tella", "తెల్ల"],
+    "yes_black": ["black insect", "black insects", "kaale keede", "काले कीड़े", "nalla purugulu", "నల్ల పురుగులు"],
+    "yes": ["insect", "insects", "keede", "kide", "कीड़े", "कीड़ा", "purugulu", "purugu", "పురుగులు", "పురుగు", "aphid", "thrips", "mite"],
+    "no": ["no insect", "no insects", "koi keeda nahi", "कोई कीड़ा नहीं", "keede nahi", "purugulu levu", "పురుగులు లేవు"]
+  },
+  "method": {
+    "organic": ["organic", "jaivik", "जैविक", "natural", "prakritik", "प्राकृतिक", "sendriya", "సేంద్రియ", "natural farming"],
+    "chemical": ["chemical", "rasayan", "रासायनिक", "रसायन", "रसायनिक", "rasayanika", "రసాయన", "pesticide"]
+  },
+  "slope": {
+    "slope": ["slope", "slopy", "hill", "dhalan", "ढलान", "pahadi", "पहाड़ी", "vaalu", "వాలు", "konda", "కొండ"],
+    "flat": ["flat", "level", "samtal", "समतल", "chapta", "चपटा", "sama", "సమతలం", "చదునుగా"]
+  },
+  "water": {
+    "yes": ["water", "will water", "students", "gardener", "maali", "माली", "paani denge", "पानी देंगे", "pani", "neellu", "నీళ్లు", "neeru", "నీరు", "tap", "borewell", "tanker"],
+    "no": ["no water", "nobody", "paani nahi", "पानी नहीं", "koi nahi", "neellu levu", "నీళ్లు లేవు"]
+  },
+  "sunlight": {
+    "full": ["full sun", "full day", "whole day", "sunny", "dhoop", "धूप", "poori dhoop", "endaa", "ఎండ", "rojanta"],
+    "partial": ["half day", "few hours", "partial", "shade", "chhaya", "छाया", "thodi dhoop", "నీడ", "needa", "konchem enda"]
+  },
+  "water_source": {
+    "rain": ["rain", "rainfed", "barish", "बारिश", "baarish", "varsham", "వర్షం"],
+    "well": ["well", "borewell", "tubewell", "kuan", "कुआं", "boring", "bavi", "బావి", "బోరు"],
+    "canal": ["canal", "nahar", "नहर", "kaluva", "కాలువ"]
+  },
+  "yesno": {
+    "yes": ["yes", "yeah", "right", "correct", "haan", "ha", "हाँ", "हां", "ji", "जी", "sahi", "सही", "avunu", "అవును", "aunu", "sare", "సరే", "ok", "okay"],
+    "no": ["no", "nahi", "नहीं", "galat", "गलत", "kaadu", "కాదు", "ledu", "లేదు", "wrong"]
+  },
+  "commands": {
+    "repeat": ["repeat", "again", "say again", "phir se", "फिर से", "dobara", "दोबारा", "malli", "మళ్ళీ", "malli cheppu"],
+    "slower": ["slow", "slower", "dheere", "धीरे", "nemmadiga", "నెమ్మదిగా"],
+    "human": ["talk to a person", "human", "expert", "insaan", "इंसान", "vyakti", "अधिकारी", "officer", "manishi", "మనిషి", "nipunudu"],
+    "lang_hi": ["speak in hindi", "hindi", "हिंदी", "हिन्दी", "హిందీ"],
+    "lang_te": ["speak in telugu", "telugu", "तेलुगु", "తెలుగు"],
+    "lang_en": ["speak in english", "english", "अंग्रेज़ी", "अंग्रेजी", "ఇంగ్లీష్"]
+  },
+  "need": {
+    "miyawaki": ["miyawaki", "मियावाकी", "మియావాకి", "forest", "jungle", "जंगल", "van", "वन", "adavi", "అడవి", "trees", "tree", "ped", "पेड़", "chettu", "చెట్లు"],
+    "sow_now": ["what to sow", "sow", "plant now", "which crop", "kya boyen", "kya bo", "बोएं", "बुवाई", "ఏమి వేయాలి", "emi veyali", "vithanam", "విత్తనం"],
+    "garden": ["balcony", "terrace", "pot", "gamla", "गमला", "chhat", "छत", "kundi", "కుండీ", "garden", "bagicha", "बगीचा", "thota", "తోట"]
+  }
+}

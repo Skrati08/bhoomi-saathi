@@ -1,0 +1,83 @@
+{
+  "_note": "Illustrative seed data for the prototype. Soil, rainfall and crop lists must be verified with the state agricultural university or Krishi Vigyan Kendra before real use.",
+  "regions": [
+    {
+      "id": "guntur",
+      "district": "Guntur",
+      "state": "Andhra Pradesh",
+      "lat": 16.3067, "lon": 80.4365,
+      "lang": "te",
+      "terrain": "plains",
+      "soil": "black",
+      "rainfall": "medium",
+      "zone": "ap",
+      "rabi_crops": ["chilli", "bengal gram", "maize", "tobacco"],
+      "kvk": "Krishi Vigyan Kendra, Guntur district"
+    },
+    {
+      "id": "anantapur",
+      "district": "Anantapuramu",
+      "state": "Andhra Pradesh",
+      "lat": 14.6819, "lon": 77.6006,
+      "lang": "te",
+      "terrain": "plains",
+      "soil": "red",
+      "rainfall": "low",
+      "zone": "ap",
+      "rabi_crops": ["bengal gram", "groundnut", "sunflower"],
+      "kvk": "Krishi Vigyan Kendra, Anantapuramu district"
+    },
+    {
+      "id": "visakhapatnam",
+      "district": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "lat": 17.6868, "lon": 83.2185,
+      "lang": "te",
+      "terrain": "coast and hills",
+      "soil": "red",
+      "rainfall": "medium",
+      "zone": "ap",
+      "rabi_crops": ["black gram", "green gram", "vegetables"],
+      "kvk": "Krishi Vigyan Kendra, Visakhapatnam district"
+    },
+    {
+      "id": "papum-pare",
+      "district": "Papum Pare",
+      "state": "Arunachal Pradesh",
+      "lat": 27.0844, "lon": 93.6053,
+      "lang": "hi",
+      "terrain": "hills",
+      "soil": "forest loam",
+      "rainfall": "high",
+      "zone": "northeast",
+      "rabi_crops": ["mustard", "potato", "vegetables"],
+      "kvk": "Krishi Vigyan Kendra, Papum Pare district"
+    },
+    {
+      "id": "east-siang",
+      "district": "East Siang",
+      "state": "Arunachal Pradesh",
+      "lat": 28.0667, "lon": 95.3333,
+      "lang": "hi",
+      "terrain": "hills and valleys",
+      "soil": "forest loam",
+      "rainfall": "high",
+      "zone": "northeast",
+      "rabi_crops": ["mustard", "potato", "vegetables"],
+      "kvk": "Krishi Vigyan Kendra, East Siang district"
+    },
+    {
+      "id": "gurugram",
+      "district": "Gurugram",
+      "state": "Haryana",
+      "lat": 28.4595, "lon": 77.0266,
+      "lang": "hi",
+      "terrain": "plains",
+      "soil": "sandy loam",
+      "rainfall": "low",
+      "zone": "north",
+      "rabi_crops": ["wheat", "mustard", "vegetables"],
+      "kvk": "Krishi Vigyan Kendra, Gurugram district"
+    }
+  ]
+}

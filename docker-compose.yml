@@ -1,0 +1,15 @@
+services:
+  bhoomi-saathi:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # All optional. The app starts and works without any of them.
+      SMS_API_KEY: ${SMS_API_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    volumes:
+      - bhoomi-data:/data
+    restart: unless-stopped
+
+volumes:
+  bhoomi-data:
