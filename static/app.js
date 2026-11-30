@@ -1,6 +1,7 @@
 // Bhoomi Saathi call screen.
-// Speech in and out uses the browser's built-in Web Speech API, so the
-// prototype needs no API keys. Typing is a fallback, never the main path.
+// Speech in: Wispr Flow (through our server, which holds the key) when
+// WISPR_API_KEY is set, otherwise the browser's built-in speech recognition.
+// Speech out: the browser's built-in voices. Typing is a fallback, never the main path.
 
 const SPEECH_LANG = { en: "en-IN", hi: "hi-IN", te: "te-IN" };
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -13,6 +14,8 @@ const state = {
   slow: false,
   mode: "idle", // idle | listening | thinking | speaking
   recognizer: null,
+  recorder: null,
+  useWispr: false,
   silentTries: 0,
 };
 
@@ -31,10 +34,12 @@ async function init() {
   });
   setLang("te");
 
+  state.useWispr = status.WISPR_API_KEY.set && !!(navigator.mediaDevices && window.TurnRecorder);
   const notes = Object.entries(status)
     .filter(([, s]) => !s.set)
     .map(([k, s]) => `<b>${k}</b>: ${s.without_key}`);
-  if (!Recognition) notes.unshift("This browser has no speech recognition. Use Chrome or Edge for voice, or type below.");
+  if (state.useWispr) notes.unshift("Speech recognition: <b>Wispr Flow</b>");
+  else if (!Recognition) notes.unshift("This browser has no speech recognition. Use Chrome or Edge for voice, or type below.");
   if (notes.length) {
     el("keys").innerHTML = notes.join(" · ");
     el("keys").hidden = false;
@@ -86,7 +91,11 @@ async function onTalk() {
     speechSynthesis.cancel();
     return listen();
   }
-  if (state.mode === "listening") return stopListening();
+  if (state.mode === "listening") {
+    // With Wispr, a tap ends the turn and sends what was said.
+    if (state.recorder) return state.recorder.stop();
+    return stopListening();
+  }
   listen();
 }
 
@@ -102,11 +111,11 @@ async function startCall() {
   handleReply(res);
 }
 
-async function sendTurn(text, confidence) {
+async function sendTurn(text, confidence, via) {
   if (!state.callId) return;
   stopListening();
   speechSynthesis.cancel();
-  addLog("caller", text, confidence);
+  addLog("caller", text, confidence, via);
   setMode("thinking");
   const res = await post("/api/call/turn", { call_id: state.callId, text, confidence });
   handleReply(res);
@@ -173,6 +182,7 @@ function speak(text, done) {
 // ---------- speech in ----------
 
 function listen() {
+  if (state.useWispr) return listenWispr();
   if (!Recognition) {
     el("typed").focus();
     return setMode("idle");
@@ -208,6 +218,51 @@ function listen() {
   rec.start();
 }
 
+async function listenWispr() {
+  stopListening();
+  const rec = new TurnRecorder();
+  state.recorder = rec;
+  setMode("listening");
+  let result;
+  try {
+    result = await rec.start();
+  } catch (e) {
+    state.recorder = null;
+    addLog("assistant", "Microphone permission was denied. You can type instead.");
+    return setMode("idle");
+  }
+  if (result.reason === "abort" || state.recorder !== rec || !state.inCall) return;
+  state.recorder = null;
+
+  if (!result.wav) {
+    // Silence: wait patiently once, then tell the server we heard nothing.
+    state.silentTries += 1;
+    if (state.silentTries < 2) return listenWispr();
+    state.silentTries = 0;
+    return sendTurn("", 0);
+  }
+  state.silentTries = 0;
+  setMode("thinking");
+  const url = `/api/transcribe?lang=${state.lang}&call_id=${encodeURIComponent(state.callId || "")}`;
+  let data = {};
+  let ok = false;
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "audio/wav" }, body: result.wav });
+    data = await r.json();
+    ok = r.ok;
+  } catch (e) {
+    data = { detail: "Network problem." };
+  }
+  if (!ok) {
+    // Keep the call going: fall back to the browser's own speech recognition.
+    addLog("assistant", `Wispr Flow: ${data.detail || "error"}. Switching to the browser's speech recognition.`);
+    state.useWispr = false;
+    return listen();
+  }
+  // Wispr returns no confidence score; an empty transcript is handled as noise by the server.
+  sendTurn(data.text, null, "Wispr Flow");
+}
+
 function stopListening() {
   const rec = state.recognizer;
   state.recognizer = null;
@@ -215,15 +270,19 @@ function stopListening() {
     rec.onend = null;
     rec.abort();
   }
+  const recorder = state.recorder;
+  state.recorder = null;
+  if (recorder) recorder.abort();
   if (state.mode === "listening") setMode("idle");
 }
 
 // ---------- rendering ----------
 
-function addLog(who, text, confidence) {
+function addLog(who, text, confidence, via) {
   const li = document.createElement("li");
   li.className = who;
-  const meta = who === "caller" ? `You${confidence != null && confidence < 1 ? ` · heard with ${Math.round(confidence * 100)}% confidence` : ""}` : "Bhoomi Saathi";
+  const heard = confidence != null && confidence < 1 ? ` · heard with ${Math.round(confidence * 100)}% confidence` : "";
+  const meta = who === "caller" ? `You${via ? ` · ${via}` : ""}${heard}` : "Bhoomi Saathi";
   li.innerHTML = `<span class="meta">${meta}</span>`;
   li.appendChild(document.createTextNode(text || "(silence)"));
   el("log").appendChild(li);

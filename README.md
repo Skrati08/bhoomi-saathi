@@ -14,8 +14,17 @@ No secret keys are required. Optional keys only switch on extras. Without them t
 
 | Variable | With the key | Without the key |
 | --- | --- | --- |
+| `WISPR_API_KEY` | Speech-to-text by [Wispr Flow](https://api-docs.wisprflow.ai/rest_api_transcribe), called from the server | Browser's built-in speech recognition is used |
 | `SMS_API_KEY` | SMS recap is sent | Recap is shown on screen and logged in the outbox |
-| `SARVAM_API_KEY` | Reserved for server-side Indian-language speech recognition | Browser's built-in speech recognition is used |
+
+### Adding your Wispr Flow key (kept secret)
+
+```bash
+cp .env.example .env      # then put your key after WISPR_API_KEY=
+docker compose up --build
+```
+
+`.env` is in `.gitignore` and `.dockerignore`, so the key is never committed or baked into an image. Docker Compose passes it to the server as an environment variable. The browser never sees it: it records 16 kHz mono WAV (`static/recorder.js`) and posts it to `/api/transcribe`, and the server (`app/stt.py`) calls Wispr Flow with the key. Local farm words from the glossary (mirapa, మిరప, mirchi…) are sent as Wispr's `dictionary_context` so crop and pest names are spelled the way callers say them. If Wispr can't be reached mid-call, the call carries on with the browser's speech recognition.
 
 Weather comes from [Open-Meteo](https://open-meteo.com/), which needs no key. If there is no internet, the assistant says it could not get the forecast and still answers.
 
@@ -53,6 +62,7 @@ The right-hand panel shows the checklist filling up, with each fact tagged *you 
 
 ## Built for real speech
 
+- **Speech engine**: Wispr Flow when `WISPR_API_KEY` is set; the recorder uses the browser's echo cancellation and noise suppression, ends the turn after a 1.5-second pause, and gives up after 8 seconds of silence. Wispr returns no confidence score, so an empty transcript is treated as noise.
 - **Noise and weak audio**: below 45% speech confidence it asks the caller to repeat; on the second miss it asks them to move closer or away from the noise. It never acts on a transcript it doesn't trust.
 - **Misheard key words**: below 70% confidence, an unrecognised crop name is read back as a choice ("Did you say chilli or tomato?").
 - **Dialects and mixed languages**: `data/glossary.json` maps local and romanised words (mirapa, మిరప, mirchi, मिर्च) to standard terms, so Telugu-English or Hindi-English speech works.
@@ -73,6 +83,7 @@ app/
   engine.py     ask-before-answer state machine
   nlu.py        language detection, glossary matching, commands, land size, crop read-back
   knowledge.py  knowledge base, districts, cropping season
+  stt.py        Wispr Flow speech-to-text (server-side key)
   weather.py    Open-Meteo rain outlook with offline fallback
   store.py      SQLite: calls, turns, profiles, reviews, SMS outbox, stats
   i18n.py       spoken phrases in English, Hindi and Telugu
@@ -85,4 +96,5 @@ tests/          conversation tests (pytest)
 
 - Seed data covers six districts and five crop problems. Soil, species lists and advice are illustrative and **must be verified** by a state agricultural university or Krishi Vigyan Kendra before real use.
 - Hindi and Telugu phrases are drafts for native-speaker review.
-- Voice runs in the browser. A phone (IVR) line would reuse the same `/api/call/*` endpoints behind a telephony provider.
+- Voice runs in the browser. A phone (IVR) line would reuse the same `/api/transcribe` and `/api/call/*` endpoints behind a telephony provider.
+- Wispr Flow's docs don't list supported languages; the app requests `hi`, `te` or `en` (ISO 639-1). Confirm Hindi and Telugu accuracy with Wispr before a pilot.
