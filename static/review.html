@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expert review · Bhoomi Saathi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">●</span>
+      <div>
+        <h1>Expert review</h1>
+        <p class="tag">Rate the advice and the questions asked. Ratings show which questions lead to good advice.</p>
+      </div>
+    </div>
+    <a class="link" href="/">← Call screen</a>
+  </header>
+
+  <section class="stats" id="stats"></section>
+  <section class="calls" id="calls"><p class="sub">Loading calls…</p></section>
+
+  <script>
+    const STAT_NAMES = {
+      answered_calls: "Answered calls",
+      avg_questions_per_call: "Avg follow-up questions",
+      expert_reviews: "Expert reviews",
+      rated_correct_pct: "Rated correct (%)",
+      escalated_to_expert: "Handed to an expert",
+    };
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    async function load() {
+      const [calls, stats] = await Promise.all([
+        fetch("/api/calls").then((r) => r.json()),
+        fetch("/api/stats").then((r) => r.json()),
+      ]);
+      document.getElementById("stats").innerHTML = Object.entries(stats)
+        .map(([k, v]) => `<div class="stat"><b>${v ?? "–"}</b><span>${STAT_NAMES[k] || k}</span></div>`)
+        .join("");
+
+      const box = document.getElementById("calls");
+      if (!calls.length) {
+        box.innerHTML = '<p class="sub">No calls yet. Make one from the call screen.</p>';
+        return;
+      }
+      box.innerHTML = calls.map(card).join("");
+      box.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", rate));
+    }
+
+    function card(c) {
+      const when = new Date(c.started * 1000).toLocaleString();
+      const facts = Object.entries(c.facts)
+        .map(([k, f]) => `${esc(k)}: <b>${esc(f.value)}</b> <span class="small">(${esc(f.source)})</span>`)
+        .join(" · ");
+      const turns = c.turns
+        .map((t) => `<li><b>${t.speaker === "caller" ? "Caller" : "Saathi"}</b>${t.confidence != null ? ` <span class="small">${Math.round(t.confidence * 100)}%</span>` : ""}: ${esc(t.text)}</li>`)
+        .join("");
+      const reviews = c.reviews.length
+        ? `<p class="small">Reviewed: ${c.reviews.map((r) => `${esc(r.rating)} (${r.unnecessary_questions} unnecessary)${r.note ? " – " + esc(r.note) : ""}`).join("; ")}</p>`
+        : "";
+      return `<article class="callcard">
+        <h3>${esc(c.need || "unclassified")} · ${esc(c.region)} · ${esc(c.lang)} ${c.escalated ? "· handed to expert" : ""}</h3>
+        <p class="small">${when} · ${c.questions_asked} follow-up question(s) · knowledge entry: ${esc(c.kb_entry || "none")}</p>
+        <p class="small">${facts}</p>
+        <ol class="turns">${turns}</ol>
+        ${reviews}
+        <div class="rate" data-call="${c.id}">
+          <input placeholder="Note for the knowledge base (optional)">
+          <label class="small">Unnecessary questions
+            <select><option>0</option><option>1</option><option>2</option><option>3</option></select>
+          </label>
+          <button data-rate="correct">Correct</button>
+          <button data-rate="partly">Partly correct</button>
+          <button data-rate="wrong">Wrong</button>
+        </div>
+      </article>`;
+    }
+
+    async function rate(e) {
+      const row = e.target.closest(".rate");
+      await fetch(`/api/calls/${row.dataset.call}/review`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rating: e.target.dataset.rate,
+          unnecessary_questions: Number(row.querySelector("select").value),
+          note: row.querySelector("input").value,
+        }),
+      });
+      load();
+    }
+
+    load();
+  </script>
+</body>
+</html>

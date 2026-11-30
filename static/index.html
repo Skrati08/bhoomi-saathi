@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhoomi Saathi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">●</span>
+      <div>
+        <h1>Bhoomi Saathi</h1>
+        <p class="tag">Voice-first growing advisor · भूमि साथी · భూమి సాథీ</p>
+      </div>
+    </div>
+    <a class="link" href="/review">Expert review →</a>
+  </header>
+
+  <div id="keys" class="notice" hidden></div>
+
+  <main class="layout">
+    <section class="call">
+      <div class="setup">
+        <label>Language
+          <div class="chips" id="langs">
+            <button data-lang="te">తెలుగు</button>
+            <button data-lang="hi">हिंदी</button>
+            <button data-lang="en">English</button>
+          </div>
+        </label>
+        <label>District
+          <select id="region"></select>
+        </label>
+        <label class="optional">Phone (optional, to be remembered)
+          <input id="phone" inputmode="tel" placeholder="e.g. 98xxxxxx10">
+        </label>
+      </div>
+
+      <button id="talk" class="talk" aria-live="polite">
+        <span class="ring"></span>
+        <span id="talkLabel">Tap to call</span>
+      </button>
+      <p id="hint" class="hint">Speak in your own language. Tap again to interrupt.</p>
+
+      <div class="controls">
+        <button data-cmd="repeat">Repeat</button>
+        <button data-cmd="slower">Slower</button>
+        <button data-cmd="talk to a person">Talk to a person</button>
+        <button id="end">End call</button>
+      </div>
+
+      <form id="typeForm" class="type">
+        <input id="typed" placeholder="No microphone? Type what you would say…" autocomplete="off">
+        <button>Send</button>
+      </form>
+
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </section>
+
+    <aside class="side">
+      <h2>What I know</h2>
+      <p class="sub">Filled from your words, local data, or your saved profile. I only ask for what is missing.</p>
+      <ul id="facts" class="facts"><li class="empty">Start a call to see the checklist fill up.</li></ul>
+      <p id="qcount" class="qcount"></p>
+
+      <div id="smsCard" class="sms" hidden>
+        <h3>SMS recap</h3>
+        <p id="smsText"></p>
+        <p class="small" id="smsStatus"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
